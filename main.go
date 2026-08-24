@@ -1,26 +1,21 @@
+
 package main
 
 import (
 	"fmt"
 	"os"
+	"time"
 )
 
-// change_tracker - Track system changes
-func change_tracker(path string) {
-	fmt.Println("========================================")
-	fmt.Println("  Change-Tracker")
-	fmt.Println("  Track system changes")
-	fmt.Println("========================================")
-	fmt.Println()
-	fmt.Println("Target:", path)
-	fmt.Println("Processing...")
-	fmt.Println("Done!")
-}
-
 func main() {
-	path := "."
-	if len(os.Args) > 1 {
-		path = os.Args[1]
+	if len(os.Args) < 2 {
+		fmt.Println("usage: Change-Tracker <file-or-dir>")
+		os.Exit(1)
 	}
-	change_tracker(path)
+	fi, err := os.Stat(os.Args[1])
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Printf("name=%s size=%d modified=%s\n", fi.Name(), fi.Size(), fi.ModTime().Format(time.RFC3339))
 }
